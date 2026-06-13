@@ -2,6 +2,7 @@ import { useContext } from "react";
 import { Col, Container, Row } from "react-bootstrap";
 import { TodoContext } from "../contexts/TodoContext";
 import TodoCard from "../components/TodoCard";
+import Button from 'react-bootstrap/Button'
 
 export default function Home() {
     const todos = useContext(TodoContext).todos;
@@ -11,6 +12,13 @@ export default function Home() {
             <Row>
                 <CardGroup todos={todos} />
             </Row>
+            <Button 
+                variant="primary"
+                className="position-fixed bottom-0 end-0 m-4 z-3 rounded-circle shadow-lg"
+                style={{ width: '55px', height: '55px', padding: '0' }}
+            >
+                ✚
+            </Button>
         </Container>
     );
 }
