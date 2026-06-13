@@ -1,9 +1,10 @@
 import { useContext } from "react";
-import { Col, Container, Row } from "react-bootstrap";
+import { Col, Container, Row, Image } from "react-bootstrap";
 import { TodoContext } from "../contexts/TodoContext";
 import TodoCard from "../components/TodoCard";
 import Button from 'react-bootstrap/Button'
 import { useNavigate } from "react-router-dom";
+import dashboardPhoto from '../assets/dashboard_photo.png'
 
 export default function Home() {
     const todos = useContext(TodoContext).todos;
@@ -15,7 +16,14 @@ export default function Home() {
 
     return (
         <Container>
-            <h1 className="my-3">Your todos</h1>
+            <Row>
+                <Col md={12}>
+                <Image
+                    src={dashboardPhoto}
+                    class="img-fluid"
+                />
+                </Col>
+            </Row>
             <Row>
                 <CardGroup todos={todos} />
             </Row>
