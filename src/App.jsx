@@ -1,4 +1,4 @@
-import { Container, Nav, Navbar } from 'react-bootstrap';
+import { Container, Navbar } from 'react-bootstrap';
 import { BrowserRouter, Routes, Route, Outlet } from 'react-router-dom';
 import { useLocalStorage } from 'usehooks-ts';
 import { TodoContext } from './contexts/TodoContext';
@@ -13,9 +13,6 @@ function Layout() {
       <Navbar bg="light" variant="light">
         <Container>
           <Navbar.Brand href="/">Todos</Navbar.Brand>
-          <Nav className='me-auto'>
-            <Nav.Link href='/add'>Add Todo</Nav.Link>
-          </Nav>
         </Container>
       </Navbar>
       <Outlet />
