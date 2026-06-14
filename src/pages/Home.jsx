@@ -17,12 +17,11 @@ export default function Home() {
     return (
         <Container>
             <Row>
-                <Col md={12}>
                 <Image
                     src={dashboardPhoto}
                     class="img-fluid"
                 />
-                </Col>
+                
             </Row>
             <Row>
                 <CardGroup todos={todos} />
