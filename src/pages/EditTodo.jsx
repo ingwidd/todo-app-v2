@@ -12,6 +12,7 @@ export default function EditTodo() {
     const id = parseInt(useParams().id);
     const currentTodo = todos.filter((todo) => todo.id === id)[0];
     const [title, setTitle] = useState(currentTodo.title);
+    const [destination, setDestination] = useState('');
     const [description, setDescription] = useState(currentTodo.description);
     const [completed, setCompleted] = useState(currentTodo.completed);
 
@@ -19,7 +20,7 @@ export default function EditTodo() {
         event.preventDefault();
         const updatedTodos = todos.map((todo) => {
             if (todo.id === id) {
-                return { id, title, description, completed };
+                return { id, title, destination, description, completed };
             }
             return todo;
         });
@@ -37,7 +38,15 @@ export default function EditTodo() {
                         value={title}
                         onChange={(e) => setTitle(e.target.value)}
                         type="text"
-                        placeholder="Get software developer job"
+                        required
+                    />
+                </Form.Group>
+                <Form.Group className="mb-3" controlId="destination">
+                    <Form.Label>Where are you going?</Form.Label>
+                    <Form.Control
+                        value={destination}
+                        onChange={(e) => setDestination(e.target.value)}
+                        type="text"
                         required
                     />
                 </Form.Group>
@@ -48,7 +57,6 @@ export default function EditTodo() {
                         onChange={(e) => setDescription(e.target.value)}
                         as="textarea"
                         rows={3}
-                        placeholder={`1. Create amazing project\n2. Apply to Google & Netflix\n3. Crush interview`}
                         required
                     />
                 </Form.Group>

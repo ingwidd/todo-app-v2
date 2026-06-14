@@ -5,6 +5,7 @@ import { Button, Container, Form } from 'react-bootstrap'
 
 export default function AddTodo() {
     const [title, setTitle] = useState('');
+    const [destination, setDestination] = useState('');
     const [description, setDescription] = useState('');
     const [completed, setCompleted] = useState(false);
     const setTodos = useContext(TodoContext).setTodos;
@@ -13,7 +14,7 @@ export default function AddTodo() {
 
     function addTodo(event) {
         event.preventDefault();
-        setTodos([...todos, { id: Date.now(), title, description, completed }]);
+        setTodos([...todos, { id: Date.now(), title, destination, description, completed }]);
         navigate("/");
     }
 
@@ -21,13 +22,21 @@ export default function AddTodo() {
         <Container>
             <h1 className='my-3'>Add Todo</h1>
             <Form onSubmit={addTodo}>
+                <Form.Group className='mb-3' controlId='destination'>
+                    <Form.Label>Where are you going?</Form.Label>
+                    <Form.Control 
+                        value={destination}
+                        onChange={(e) => setDestination(e.target.value)}
+                        type="text"
+                        required
+                    />
+                </Form.Group>
                 <Form.Group className='mb-3' controlId='title'>
                     <Form.Label>Title</Form.Label>
                     <Form.Control 
                         value={title}
                         onChange={(e) => setTitle(e.target.value)}
                         type="text"
-                        placeholder='Get software developer job'
                         required
                     />
                 </Form.Group>
@@ -38,7 +47,6 @@ export default function AddTodo() {
                         onChange={(e) => setDescription(e.target.value)}
                         as="textarea"
                         rows={3}
-                        placeholder={`1. Create amazing project\n2. Apply to Google & Netflix\n3.Crush interview`}
                         required
                     />
                 </Form.Group>

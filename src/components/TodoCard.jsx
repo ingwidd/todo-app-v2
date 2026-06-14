@@ -45,6 +45,7 @@ export default function TodoCard({ todo }) {
             <Card border={border} className='my-3'>
                 <Card.Header>{!completed && "Not"} Completed</Card.Header>
                 <Card.Body>
+                    <span class="badge rounded-pill bg-primary mb-2">{todo.destination}</span>
                     <Card.Title>{todo.title}</Card.Title>
                     <Card.Text>{todo.description}</Card.Text>
                     <p>Timer: {timer} seconds</p>
