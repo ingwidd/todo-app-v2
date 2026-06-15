@@ -21,7 +21,6 @@ export default function Home() {
                     src={dashboardPhoto}
                     class="img-fluid"
                 />
-                
             </Row>
             <Row>
                 <CardGroup todos={todos} />
