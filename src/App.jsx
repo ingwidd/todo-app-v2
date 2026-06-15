@@ -12,7 +12,7 @@ function Layout() {
     <>
       <Navbar bg="light" variant="light">
         <Container>
-          <Navbar.Brand href="/">Todos</Navbar.Brand>
+          <Navbar.Brand href="/">Travel Planner</Navbar.Brand>
         </Container>
       </Navbar>
       <Outlet />
